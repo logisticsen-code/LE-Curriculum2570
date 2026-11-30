@@ -2,6 +2,8 @@
    groups[].items[] = หน้าในกลุ่ม · items[].sections[] = หัวข้อภายในหน้า (anchor) สำหรับ sidebar
    items[].step = ขั้นใน Build Tutorial ที่สร้างหน้านั้น (ใช้แสดงบนหน้า "รอข้อมูล") */
 
+import { COUNTS } from "./generated/meta.js";
+
 export const NAV_GROUPS = [
   {
     id: "home",
@@ -16,7 +18,7 @@ export const NAV_GROUPS = [
     label: "หลักสูตร",
     hint: "โครงสร้าง รายวิชา แผนการเรียน และอาจารย์",
     items: [
-      { to: "/structure", label: "โครงสร้างหลักสูตร", desc: "122 หน่วยกิต แยกตามหมวดและกลุ่มวิชา", step: 6 },
+      { to: "/structure", label: "โครงสร้างหลักสูตร", desc: `${COUNTS.credits} หน่วยกิต แยกตามหมวดและกลุ่มวิชา`, step: 6 },
       { to: "/courses",   label: "รายวิชา",           desc: "คำอธิบายไทย–อังกฤษ และ CLO รายวิชา", step: 7 },
       { to: "/plan",      label: "แผนการเรียน",       desc: "8 ภาคการศึกษา แยกวิชาเอก IE / SC", step: 9 },
       { to: "/graph",     label: "กราฟรายวิชา",       desc: "วิชาบังคับก่อนและวิชาที่ต่อยอด", step: 8 },

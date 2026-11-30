@@ -4,7 +4,6 @@ import { useMajor } from "../major.jsx";
 import { GROUPS, CAT_LABEL, GROUP_SHORT } from "../lib.js";
 import { COUNTS } from "../generated/meta.js";
 
-/* โครงสร้าง 122 หน่วยกิต: GE 24 · เฉพาะ 92 · เสรี 6 (SRS: FR-04) */
 export default function Structure() {
   const { major } = useMajor();
   const show = g => !g.major || major === "ALL" || g.major === major;
@@ -57,7 +56,6 @@ export default function Structure() {
           </div>
           <div className="warnlist">
             <Warn iss="ISS-17">วิชาชีพเลือก 4 กลุ่มไม่ได้ระบุในเล่มว่าเหมาะกับวิชาเอกใด และเลือกเรียนเพียง 3 หน่วยกิต</Warn>
-            <Warn iss="ISS-10">ตารางวิชาบังคับเอก IE ในเล่มมี EN-788-13009 ซ้ำ 2 แถว (เว็บนับครั้งเดียว)</Warn>
           </div>
         </Section>
 

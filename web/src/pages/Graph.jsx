@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import dagre from "dagre";
-import { PageHead, Section, Warn } from "./ui.jsx";
+import { PageHead, Section } from "./ui.jsx";
 import { useMajor, inMajor } from "../major.jsx";
 import { COURSES, COURSE, GROUP_SHORT } from "../lib.js";
 
@@ -63,10 +63,6 @@ export default function Graph() {
                 );
               })}
             </svg>
-          </div>
-          <div className="warnlist">
-            <Warn iss="ISS-12">EN-710-11006 ภาษาไทยกับภาษาอังกฤษอ้างวิชาบังคับก่อนคนละวิชา (กราฟแสดงทั้งสองเส้น)</Warn>
-            <Warn iss="ISS-13">EN-788-14006 อ้างรหัสเก่า EN-001-007 จึงไม่ปรากฏในกราฟ</Warn>
           </div>
         </Section>
       </div>

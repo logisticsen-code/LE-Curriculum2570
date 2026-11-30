@@ -17,7 +17,7 @@ export default function Clo() {
         crumbs={[{ label: "แผนที่ CLO" }]} />
       <div className="wrap">
         <div className="warnlist" style={{ marginTop: 14 }}>
-          <Warn iss="ISS-01">เล่มกำหนดระดับ I/R/M เพียง 2 จาก 257 แถว — ช่อง "ระดับ" ส่วนใหญ่จึงว่าง</Warn>
+          <Warn iss="ISS-01">ตาราง 4.5 ไม่ระบุระดับ I/R/M</Warn>
           <Warn iss="ISS-16">วิชาชีพเลือกและวิชาศึกษาทั่วไปไม่อยู่ในแผนที่นี้</Warn>
         </div>
         <div className="toolbar">

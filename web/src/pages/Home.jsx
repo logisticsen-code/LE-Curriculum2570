@@ -8,7 +8,7 @@ import { useMajor } from "../major.jsx";
 import { GROUPS, PLOS, YLOS, YEAR_COLOR, majorsOf } from "../lib.js";
 
 const NAV = [
-  { to: "/structure", ic: "▦", t: "โครงสร้างหลักสูตร", d: "หมวด กลุ่มวิชา และหน่วยกิตรวม 122" },
+  { to: "/structure", ic: "▦", t: "โครงสร้างหลักสูตร", d: `หมวด กลุ่มวิชา และหน่วยกิตรวม ${COUNTS.credits}` },
   { to: "/courses", ic: "☷", t: "รายวิชา", d: "คำอธิบายไทย–อังกฤษ และ CLO ของทุกวิชา" },
   { to: "/plan", ic: "▤", t: "แผนการเรียน", d: "8 ภาคการศึกษา แยกตามวิชาเอก" },
   { to: "/plo", ic: "◎", t: "PLO", d: "ผลลัพธ์ระดับหลักสูตร 13 ข้อ" },

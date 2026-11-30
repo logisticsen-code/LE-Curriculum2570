@@ -88,7 +88,6 @@ export default function Assessment() {
 
         <Section id="doc" title="เครื่องมือ เกณฑ์ตัดสิน ข้อมูลป้อนกลับ และการทวนสอบ" sub="หมวด 6.2–6.6 ตามเล่ม">
           <DocToc blocks={blocks} prefix="ch6" from={from} to={to < 0 ? Infinity : to} />
-          <div className="warnlist"><Warn iss="ISS-24">หัวข้อ 6.3 ระบุว่า "ไม่มี" เครื่องมือประเมินดิจิทัล แต่หัวข้ออื่นอ้างถึง LMS/Google Classroom</Warn></div>
           <DocView blocks={blocks} prefix="ch6" from={from} to={to < 0 ? Infinity : to} />
           <p className="hint">อาจารย์ผู้สอนและสิ่งสนับสนุนการเรียนรู้ (หมวด 6.7) ดูได้ที่หน้า <Link to="/quality#ch6-staff">คุณภาพหลักสูตร</Link></p>
         </Section>

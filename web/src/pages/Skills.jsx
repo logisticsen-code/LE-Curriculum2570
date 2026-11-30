@@ -1,4 +1,4 @@
-import { PageHead, Section, MajorTag, Warn } from "./ui.jsx";
+import { PageHead, Section, MajorTag } from "./ui.jsx";
 import { useMajor } from "../major.jsx";
 import { SKILL_SETS } from "../generated/program.js";
 
@@ -13,7 +13,6 @@ export default function Skills() {
         crumbs={[{ label: "ชุดทักษะ" }]} />
       <div className="wrap">
         <div className="warnlist" style={{ marginTop: 14 }}>
-          {(major !== "IE") && <Warn iss="ISS-04">SC-SK01 และ SC-SK02 อ้าง CLO ของ EN-788-13018 ตามแผนที่ 4.5 ซึ่งใช้ข้อความ CLO ของวิชา 13010 (CLO ในหมวด 4.3 ถูกต้อง)</Warn>}
         </div>
         {sets.map(s => (
           <Section key={s.code} id={s.code} title={<>{s.code} · {s.name} <MajorTag m={s.major} /></>} sub={`${s.group} · ${s.type}`}>

@@ -26,7 +26,7 @@ export default function Plos() {
             <div className="statbox"><b>{gen}</b><span>Generic</span></div>
             <div className="statbox"><b>{rows.filter(r => r.level === "M").length}</b><span>แถวที่ระบุระดับ M</span></div>
           </div>
-          <div className="warnlist"><Warn iss="ISS-01">เล่มกำหนดระดับ I/R/M เพียง 2 แถว และยังไม่มี PLO ใดมีรายวิชาระดับ Mastery</Warn></div>
+          <div className="warnlist"><Warn iss="ISS-01">ตาราง 4.5 ไม่ระบุระดับ I/R/M</Warn></div>
         </Section>
 
         {scopes.map(s => (
