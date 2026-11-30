@@ -17,7 +17,7 @@ export default function DataQuality() {
   return (
     <main>
       <PageHead eyebrow="คุณภาพหลักสูตร" title="ข้อสังเกตของเล่มหลักสูตร"
-        lead="รายการนี้มาจากทะเบียนข้อสังเกตในวอลต์ (01_Requirements/04_Issues_Register.md) — แก้ในวอลต์แล้วรัน npm run data เว็บจะอัปเดตตาม"
+        lead="ข้อสังเกตที่ยังเปิดอยู่จากการตรวจเล่มหลักสูตรฉบับล่าสุดและไฟล์ภาคผนวกที่ได้รับ"
         crumbs={[{ label: "ข้อสังเกตของเล่ม" }]} />
       <div className="wrap">
         <Section>
@@ -28,7 +28,7 @@ export default function DataQuality() {
                 <b>{ISSUES.filter(i => i.sev === s).length}</b><span>{SEV[s].t}</span>
               </button>
             ))}
-            <div className="statbox"><b>{ISSUES.filter(i => i.auto).length}</b><span>ตรวจพบโดยตัวดึงข้อมูล 🤖</span></div>
+            <div className="statbox"><b>{ISSUES.filter(i => i.auto).length}</b><span>พบจากการตรวจข้อมูล 🤖</span></div>
           </div>
         </Section>
 
@@ -56,7 +56,7 @@ export default function DataQuality() {
           </Section>
         ))}
 
-        <Section id="auto" title="ผลตรวจอัตโนมัติจากตัวดึงข้อมูล" sub={`${AUTO_ISSUES.length} รายการจาก tools/extract_curriculum.py`}>
+        <Section id="auto" title="ผลตรวจความสอดคล้องของข้อมูล" sub={`${AUTO_ISSUES.length} รายการ`}>
           <div className="tblwrap">
             <table className="tbl">
               <thead><tr><th>หัวข้อ</th><th>รหัส</th><th>ข้อความ</th></tr></thead>

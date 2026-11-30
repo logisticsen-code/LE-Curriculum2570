@@ -3,7 +3,7 @@ import { META, COUNTS, MAJORS } from "../generated/meta.js";
 import { PROGRAM } from "../generated/program.js";
 import { YLO_INTRO } from "../generated/outcomes.js";
 import { ISSUES } from "../generated/issues.js";
-import { Section, MajorTag, Warn } from "./ui.jsx";
+import { Section, MajorTag } from "./ui.jsx";
 import { useMajor } from "../major.jsx";
 import { GROUPS, PLOS, YLOS, YEAR_COLOR, majorsOf } from "../lib.js";
 
@@ -108,9 +108,6 @@ export default function Home() {
 
         <Section id="careers" title="อาชีพที่สามารถประกอบได้">
           <div className="tags">{PROGRAM.careers.map(c => <span key={c} className="pill ghost">{c}</span>)}</div>
-          {PROGRAM.careers.includes("วิศวกรวัสดุ") && (
-            <div className="warnlist"><Warn iss="ISS-41">"วิศวกรวัสดุ" ไม่สอดคล้องกับวิชาเอกใดของหลักสูตร</Warn></div>
-          )}
         </Section>
 
         <Section id="info" title="ข้อมูลหลักสูตร">

@@ -24,7 +24,6 @@ export default function Assessment() {
         <div className="warnlist" style={{ marginTop: 14 }}>
           <Warn iss="ISS-22">เกณฑ์ผ่าน "Rubric ≥3/4 ทุกองค์ประกอบสำคัญ" แต่เล่มไม่มีคำบรรยาย Rubric รายระดับ และไม่นิยาม "องค์ประกอบสำคัญ"</Warn>
           <Warn iss="ISS-23">PLO_LE2, LE3, LE4 ประเมิน 100% จากสหกิจศึกษาเพียงจุดเดียว</Warn>
-          <Warn iss="ISS-05">เกณฑ์ผ่านระดับหลักสูตรขัดกัน: ข้อ 7.6.2 ≥ 60% แต่ข้อ 8.3 ≥ 50%</Warn>
         </div>
 
         {mjs.map(mj => {
