@@ -3,6 +3,8 @@ import { PageHead, Section, MajorTag, Warn } from "./ui.jsx";
 import { useMajor } from "../major.jsx";
 import { GROUPS, CAT_LABEL, GROUP_SHORT } from "../lib.js";
 import { COUNTS } from "../generated/meta.js";
+import { APPENDIX_COMPARISON } from "../generated/docs.js";
+import { DocView } from "./DocView.jsx";
 
 export default function Structure() {
   const { major } = useMajor();
@@ -57,6 +59,11 @@ export default function Structure() {
           <div className="warnlist">
             <Warn iss="ISS-17">วิชาชีพเลือก 4 กลุ่มไม่ได้ระบุในเล่มว่าเหมาะกับวิชาเอกใด และเลือกเรียนเพียง 3 หน่วยกิต</Warn>
           </div>
+        </Section>
+
+        <Section id="comparison" title="เปรียบเทียบโครงสร้างหลักสูตร พ.ศ. 2566 และ 2570" sub="ตามตาราง ข-1 ในภาคผนวก ข">
+          <DocView blocks={[{ t: "table", ...APPENDIX_COMPARISON }]} prefix="comparison" />
+          <p className="hint">ตาราง ข-1 ระบุพื้นฐานวิศวกรรมศาสตร์ 25 หน่วยกิตและวิชาชีพบังคับ 39 หน่วยกิต ส่วนหมวด 4.1 ในเล่มหลักระบุ 22 และ 42 หน่วยกิตตามลำดับ</p>
         </Section>
 
         <Section id="groups" title="เปิดดูรายวิชาตามกลุ่ม">

@@ -1,7 +1,6 @@
 import { PageHead, Section, PloChip } from "./ui.jsx";
 import { PLOS } from "../lib.js";
-import { META } from "../generated/meta.js";
-import { SOURCE } from "../generated/meta.js";
+import { META, SOURCE } from "../generated/meta.js";
 
 /* นโยบาย/แผนระดับชาติที่หลักสูตรอ้างถึง รวมจากตาราง PLO ↔ นโยบาย (SRS: FR-19) */
 export default function References() {
@@ -41,6 +40,7 @@ export default function References() {
           <div className="deflist">
             <div><span>เล่มหลักสูตร</span><b>{SOURCE.file}</b></div>
             <div><span>ฉบับ</span><b>{META.revision}</b></div>
+            <div><span>อัปเดตข้อมูลจากเอกสาร</span><b><time dateTime={SOURCE.updated}>11 ธันวาคม 2569</time></b></div>
             <div><span>มาตรฐานที่ใช้</span><b>กฎกระทรวงมาตรฐานหลักสูตร พ.ศ. 2565 · AUN-QA</b></div>
           </div>
         </Section>

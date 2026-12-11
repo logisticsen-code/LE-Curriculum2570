@@ -82,7 +82,6 @@ export default function Obe() {
               {r[2] && <p style={{ fontSize: ".85rem", margin: "6px 0 0" }}><b>ผลลัพธ์ที่เกิด:</b> {r[2]}</p>}
             </div>
           ))}
-          <div className="warnlist"><Warn iss="ISS-46">ข้อความในเล่มยังมีโน้ตร่างค้าง เช่น "N13"</Warn></div>
         </Section>
       </div>
     </main>

@@ -65,7 +65,7 @@ emit("meta.js", {
   },
   MAJORS: m.majors,
   COUNTS,
-  SOURCE: { file: d.source },
+  SOURCE: { file: d.source, updated: d.sourceUpdated },
 });
 
 /* ---------- ทะเบียนข้อสังเกตจากวอลต์ (LE_Vault/01_Requirements/04_Issues_Register.md) ----------
@@ -189,7 +189,7 @@ emit("teaching.js", {
 
 /* ---------- docs.js : เนื้อหาหมวด 5–9 ตามลำดับในเล่ม (หัวข้อ · ย่อหน้า · ตาราง) ---------- */
 for (const n of ["5", "6", "7", "8", "9"]) need(`docs.${n}`, d.docs[n]?.blocks);
-emit("docs.js", { DOCS: d.docs });
+emit("docs.js", { DOCS: d.docs, APPENDIX_COMPARISON: d.appendixComparison });
 
 console.log(`build-data: meta courses=${COUNTS.courses} plos=${COUNTS.plos} ylos=${COUNTS.ylos} clos=${COUNTS.clos} ` +
   `mapIE=${MAPPING.IE.length} mapSC=${MAPPING.SC.length} skills=${SKILL_SETS.length} issues=${ISSUES.length} → src/generated/`);

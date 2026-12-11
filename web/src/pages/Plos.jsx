@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { PageHead, Section, MajorTag, Warn } from "./ui.jsx";
+import { PageHead, Section, MajorTag } from "./ui.jsx";
 import { useMajor } from "../major.jsx";
 import { plosOf, mapRows, ploColor, ploShort, MAJOR } from "../lib.js";
 import { PLO_INTRO } from "../generated/outcomes.js";
@@ -26,7 +26,6 @@ export default function Plos() {
             <div className="statbox"><b>{gen}</b><span>Generic</span></div>
             <div className="statbox"><b>{rows.filter(r => r.level === "M").length}</b><span>แถวที่ระบุระดับ M</span></div>
           </div>
-          <div className="warnlist"><Warn iss="ISS-01">ตาราง 4.5 ไม่ระบุระดับ I/R/M</Warn></div>
         </Section>
 
         {scopes.map(s => (

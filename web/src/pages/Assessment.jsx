@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { PageHead, Section, PloChip, YloChip, MajorTag, Warn } from "./ui.jsx";
+import { PageHead, Section, PloChip, YloChip, MajorTag } from "./ui.jsx";
 import { DocView, DocToc, splitBullets } from "./DocView.jsx";
 import { useMajor } from "../major.jsx";
 import { plosOf, majorsOf, ploColor, YEAR_COLOR } from "../lib.js";
@@ -12,20 +12,22 @@ export default function Assessment() {
   const { major } = useMajor();
   const mjs = majorsOf(major);
   const blocks = DOCS["6"].blocks;
+  const tools = blocks.find(b => b.t === "table" && b.header[0] === "รหัส" && b.header[1] === "เครื่องมือ");
   const from = blocks.findIndex(b => b.t === "h" && b.text.startsWith("6.2"));
   const to = blocks.findIndex(b => b.t === "h" && b.text.startsWith("6.7"));
 
   return (
     <main>
       <PageHead eyebrow="การเรียนการสอน" title="การวัดและประเมินผลผู้เรียน"
-        lead="วิธีประเมินแต่ละ PLO พร้อมน้ำหนัก ช่วงเวลา และผู้ประเมิน (หมวด 6.1) และจุดประเมิน YLO รายชั้นปี (หมวด 8.2)"
+        lead="การประเมิน YLO ทางตรงด้วยเครื่องมือกลางและรายวิชารับฝาก พร้อมน้ำหนักสรุปผลราย PLO (หมวด 6.1 และ 8.2)"
         crumbs={[{ label: "การวัดและประเมินผล" }]} />
       <div className="wrap">
-        <div className="warnlist" style={{ marginTop: 14 }}>
-          <Warn iss="ISS-22">เกณฑ์ผ่าน "Rubric ≥3/4 ทุกองค์ประกอบสำคัญ" แต่เล่มไม่มีคำบรรยาย Rubric รายระดับ และไม่นิยาม "องค์ประกอบสำคัญ"</Warn>
-          <Warn iss="ISS-23">PLO_LE2, LE3, LE4 ประเมิน 100% จากสหกิจศึกษาเพียงจุดเดียว</Warn>
-        </div>
 
+        {tools && (
+          <Section id="tools" title="เครื่องมือประเมินกลางของหลักสูตร" sub="หมวด 6.1">
+            <DocView blocks={[tools]} prefix="yas" />
+          </Section>
+        )}
         {mjs.map(mj => {
           const plos = plosOf(mj);
           return (
@@ -63,7 +65,7 @@ export default function Assessment() {
           );
         })}
 
-        <Section id="ylo" title="จุดประเมิน YLO รายชั้นปี" sub="หมวด 8.2 ของเล่ม">
+        <Section id="ylo" title="จุดประเมิน YLO รายชั้นปี" sub="เครื่องมือ รายวิชารับฝาก และเกณฑ์จากหมวด 6.1">
           {[1, 2, 3, 4].map(y => {
             const rows = YLO_ASSESSMENT.filter(a => a.year === y && (a.ylo.startsWith("YLO") || mjs.some(mj => a.ylo.startsWith(mj + "-"))));
             if (!rows.length) return null;

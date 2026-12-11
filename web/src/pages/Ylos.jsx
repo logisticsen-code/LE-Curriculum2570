@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { PageHead, Section, MajorTag, PloChip, Warn } from "./ui.jsx";
+import { PageHead, Section, MajorTag, PloChip } from "./ui.jsx";
 import { useMajor } from "../major.jsx";
 import { ylosOf, mapRows, majorsOf, YEAR_COLOR } from "../lib.js";
 import { YLO_INTRO } from "../generated/outcomes.js";
@@ -15,9 +15,6 @@ export default function Ylos() {
         lead="ปี 1–3 แยกตามวิชาเอก ส่วนปี 4 (สหกิจศึกษาและโครงงาน) ใช้ YLO ร่วมกันทั้งสองวิชาเอก"
         crumbs={[{ label: "YLO" }]} />
       <div className="wrap">
-        <div className="warnlist" style={{ marginTop: 14 }}>
-          <Warn iss="ISS-20">PLO_LE3 และ PLO_LE4 มี YLO รองรับเฉพาะปี 4 และปี 4 ไม่มี YLO ของ PLO วิชาเอก</Warn>
-        </div>
         {[1, 2, 3, 4].map(y => (
           <Section key={y} id={`y${y}`} title={`ชั้นปีที่ ${y}`}>
             {(y === 4 ? ["ALL"] : majorsOf(major)).map(mj => {
